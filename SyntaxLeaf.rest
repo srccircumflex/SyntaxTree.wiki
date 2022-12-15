@@ -1,0 +1,55 @@
+*class* syntaxtree.\ **SyntaxLeaf**
+
+    The syntax leaf object is generated as the result of a parse by SyntaxTree_ and is used for further
+    processing.
+
+    The object contains the ``parent`` SyntaxBranch_ or SyntaxGlobals_, the ``re.Match``,
+    the relative start ( ``relstart`` ) of a substring and, if the leaf represents the beginning of a
+    ``SyntaxBranch``, the beginning branch under ``node``.
+
+    The `priority` of a leaf over others found in a string is realized with ``__lt__``.
+
+    The parameterization can be defined differently by an executable object, this executable object gets
+    this ``SyntaxLeaf`` and the other ``SyntaxLeaf`` and must return a boolean value if this ``SyntaxLeaf`` has a
+    higher priority than the other.
+    If ``True`` is passed to `priority`, the earliest leaf has the highest priority, and if there is a tie
+    the match with the largest span has priority. If the `priority` parameter is ``False``, the earliest leaf
+    with the smallest span has priority.
+
+    Since the string is sliced during the parsing process, the ``start``/``end``/``span`` methods of the ``re.Match``
+    object (also realized as properties in the ``SyntaxLeaf``) may not return the actual values with reference to the
+    passed string; therefore, the values can be obtained considering the relative starting point via the properties
+    with ``total_*`` prefix.
+
+
+    **match**: re.Match
+
+    **node**: SyntaxBranch | None
+
+    **parent**: SyntaxGlobals | SyntaxBranch
+
+    **relstart**: int
+
+
+    | @*property*
+    | **end**\ () -> int
+
+
+    | @*property*
+    | **span**\ () -> tuple[int, int]
+
+
+    | @*property*
+    | **start**\ () -> int
+
+
+    | @*property*
+    | **total_end**\ () -> int
+
+
+    | @*property*
+    | **total_span**\ () -> tuple[int, int]
+
+
+    | @*property*
+    | **total_start**\ () -> int
