@@ -141,10 +141,6 @@ Contents
 
     **activate**\ (*node_leaf*, *parent*) -> SyntaxBranch
 
-        node_leaf: SyntaxLeaf
-
-        parent: SyntaxBranch
-
         Set the ``__node_leaf__`` and ``__parent_branch__`` attributes, poll the ``stop_pattern``
         and return the activated version of the ``SyntaxBranch`` object.
 
@@ -154,18 +150,10 @@ Contents
 
     **add_branch**\ (*branch*) -> None
 
-        branch: SyntaxBranch
-
         Add a fork to the branch.
 
 
     **add_leaf**\ (*pattern*, *leaf=lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart)*, *label=None*) -> None
-
-        pattern: Pattern | str
-
-        leaf: Callable[[SyntaxBranch, Pattern | str, Match, int], SyntaxLeaf]
-
-        label: Any
 
         Add a leaf of the branch as a ``pattern`` -- SyntaxLeaf_-factory.
 
@@ -181,14 +169,10 @@ Contents
 
     **adopt_branches**\ (*branch*) -> None
 
-        branch: SyntaxBranch
-
         Add forks to the branch from another branch.
 
 
     **adopt_leafs**\ (*branch_or_globals*) -> None
-
-        branch_or_globals: SyntaxBranch | SyntaxGlobals
 
         Add leaves from another branch to the branch.
 
@@ -200,12 +184,6 @@ Contents
 
     **branch_mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]
 
-        string: str
-
-        relstart: int
-
-        _out_: list[SyntaxLeaf]
-
         Apply each definition of nodes to branches to the "string".
         Append matches as SyntaxLeaf_ objects to the list `_out_`.
 
@@ -216,12 +194,6 @@ Contents
 
     **leaf_mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]
 
-        string: str
-
-        relstart: int
-
-        _out_: list[SyntaxLeaf]
-
         Apply each branch leaf definition to the `string`.
         Append matches as SyntaxLeaf_ objects to the list `_out_`.
 
@@ -231,8 +203,6 @@ Contents
 
 
     **poll_stop_pattern**\ (*node_leaf=None*) -> None
-
-        node_leaf: SyntaxLeaf
 
         Poll the ``stop_pattern``.
 
@@ -245,37 +215,21 @@ Contents
 
     **remove_branches_by_attributes**\ (*deep=False*, *_or_=False*, \**\ *attributes*) -> None
 
-        deep: bool
-
-        _or_: bool
-
         Remove branch ramifications with the applicable attributes [, to the `deep` of all branches and ramifications].
         Remove when all attribute conditions are satisfied `_or_` when only one attribute applies.
 
 
     **remove_branches_by_label**\ (*label*, *deep=False*) -> None
 
-        label: Any
-
-        deep: bool
-
         Remove branch ramifications with `label` [, to the `deep` of all branches and ramifications].
 
 
     **remove_leafs_by_label**\ (*label*, *deep=False*) -> None
 
-        label: Any
-
-        deep: bool
-
         Remove ``SyntaxLeaf`` definitions with `label` [, in the `deep` of all branches and ramifications].
 
 
     **remove_leafs_by_pattern**\ (*pattern*, *deep=False*) -> None
-
-        pattern: Pattern | str
-
-        deep: bool
 
         Remove ``SyntaxLeaf`` definitions with `pattern` [, in the `deep` of all branches and ramifications].
 
@@ -288,12 +242,6 @@ Contents
 
     **starts**\ (*string*, *relstart*, *parent*) -> SyntaxLeaf | None
 
-        string: str
-
-        relstart: int
-
-        parent: SyntaxBranch
-
         Return a SyntaxLeaf_ when the branch starts in the `string`.
 
         Executed inside the pars methods in the SyntaxTree_ and gets the
@@ -301,10 +249,6 @@ Contents
 
 
     **stops**\ (*string*, *relstart*) -> SyntaxLeaf | None
-
-        string: str
-
-        relstart: int
 
         Return a SyntaxLeaf_ when the branch stops in the `string`.
 
