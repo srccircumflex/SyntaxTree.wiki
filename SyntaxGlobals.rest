@@ -49,3 +49,11 @@ Contents
     **remove_by_pattern**\ (*pattern*) -> None
 
         Remove all definitions with `pattern`.
+
+
+.. _SyntaxTree: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxTree
+.. _SyntaxBranch: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxBranch
+.. _SyntaxLeaf: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxLeaf
+.. _SyntaxGlobals: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxGlobals
+
+
