@@ -22,6 +22,9 @@
     with ``total_*`` prefix.
 
 
+Contents
+~~~~~~~~
+
     **match**: re.Match
 
     **node**: SyntaxBranch | None
@@ -31,25 +34,25 @@
     **relstart**: int
 
 
-    | @*property*
+    | *@property*
     | **end**\ () -> int
 
 
-    | @*property*
+    | *@property*
     | **span**\ () -> tuple[int, int]
 
 
-    | @*property*
+    | *@property*
     | **start**\ () -> int
 
 
-    | @*property*
+    | *@property*
     | **total_end**\ () -> int
 
 
-    | @*property*
+    | *@property*
     | **total_span**\ () -> tuple[int, int]
 
 
-    | @*property*
+    | *@property*
     | **total_start**\ () -> int
