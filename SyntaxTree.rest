@@ -40,9 +40,9 @@ Designing
         #                    B1 - l - l - l - E                 |
         #                   /                                  /
         # R - l - l - l - l - l - l ... i         B3 - l - l - l - l - l - E
-        #                          \\             /                 |
+        #                          \             /                 |
         #                           B2 - l - l - l ... E           |
-        #                            \\ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |
+        #                            \ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |
 
         ast = SyntaxTree()
 
@@ -79,7 +79,7 @@ Parsing Process
 
         #   node_leaf      node_leaf          end_leaf              end_leaf
         #    |    |  leafs  |    |    leafs    |   |     leafs       |   |
-        #    |    \|[ - - - -|    \|{ - - - - - }|   \|- - - - - - - - ]|   |
+        #    |    |[ - - - -|    |{ - - - - - }|   |- - - - - - - - ]|   |
         #    |    |         |    |             |   |                 |   |
         "... [node] foo bar {node} foo bar ... {end} ... foo bar ... [end] ..."
 
