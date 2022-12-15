@@ -1,0 +1,312 @@
+*class* syntaxtree.\ **SyntaxBranch**
+
+    Syntax branch object used by the SyntaxTree_.
+
+    The beginning of a branch is defined by the `node_pattern` and the leaf is created by the `node_leaf`
+    factory, which must return a SyntaxLeaf_ object with the ``node`` attribute set to the beginning
+    branch.
+
+    If the beginning of a branch is recognized by the parser methods in the AST, a definable `activate` function
+    is executed, which must return a branch object.
+
+    By default, the same object is returned and appended to the sequence of active branches if the `stop_pattern`
+    is a pattern;
+
+    if the `stop_pattern` is defined as an executable object, it receives the ``SyntaxBranch`` object
+    and the node-``SyntaxLeaf`` on activation and must return a ``pattern`` that defines the end of the branch.
+    Upon activation, a "deep copy" (``snap``) of the branch object is then created and appended to the sequence
+    of active branches, if `activate` was ``None`` at creation.
+
+    The terminating leaf object is then created by the factory `stop_leaf` when the pattern occurs.
+
+    The leaf factories receive the parent ``SyntaxBranch``, the applicable ``pattern``, the ``re.Match`` and the
+    ``relative start`` of the sub-string when the `node_pattern` or `stop_pattern` occurs; in additionally, the
+    beginning ``SyntaxBranch`` object is passed to the `node_leaf` factory.
+
+    The parameters `multirow` and `multiline` are evaluated in the parser methods of the AST.
+    If the parameter `multirow` is set to ``True``, after processing a single string the branch is NOT removed from
+    the sequence of active branches if the string is not line ending.
+    If the parameter `multiline` is set to ``True``, the branch will be kept in the sequence even over line endings.
+
+    Via the parameterization `label` each object can be passed to identify the branch.
+
+    The attributes ``__start_leaf__`` and ``__parent_branch__`` are only set by the AST when the ``activate``-METHOD
+    is executed, then the ``stop_pattern`` is determined within the method and finally the PARAMETERIZED
+    `activate`-FUNCTION is executed.
+
+    The leaves of the branch are created as ``pattern`` -- ``SyntaxLeaf``-factory pairs and further forks to branches
+    within the branch are also defined as ``SyntaxBranch`` objects.
+
+    .. code-block:: python
+
+        from re import compile
+
+        ast = SyntaxTree()
+
+        B1 = SyntaxBranch(node_pattern=compile("\\("), stop_pattern=compile("\\)"), multiline=True, label="numbers in tuple")
+        B1.add_leaf(compile("\\d+"),)
+        B1.add_leaf(compile(","), label="comma")
+
+        B2 = SyntaxBranch(node_pattern=compile("#"), stop_pattern="$", multirow=False, label="comment")
+        B2.add_leaf(compile(".+"), lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart))
+
+        B1.add_branch(B2)
+        ast.root.add_branch(B1)
+
+    Via methods with ``adopt_*`` prefix definitions of branches and/or leaves can be adopted from other branches.
+
+    .. code-block:: python
+
+        from re import compile
+
+        #                     _ _ _ _ _ _ _ _
+        #                    |               |
+        #                    B - l - l - l - l ... E
+        #                   /
+        # R - l - l - l - l ... i
+
+        ast = SyntaxTree()
+
+        B = SyntaxBranch(...
+        B.adopt_self()
+        ...
+        ast.root.add_branch(B)
+
+    .. code-block:: python
+
+        from re import compile
+        #                    _ _ _ _ _ _ _[adopt_branches(root) **] _ _ _ _ _ _ _ _ _ _ _
+        #                   |     _ _ [adopt_branches(B1) + adopt_leafs(B1)] _ _ _ _ _   |
+        #                   |    |                                                    |  |
+        #                   |   B1 - l - l - l - E       B3 - l - l - l - l - l - E   |  |
+        #                   \ /      \                /                               |  |
+        #                    /        B2 - l - l - l ... E                            |  |
+        #                   /                                                         |  |
+        # R - l - l - l - l - l - l ... i         B5 - l - l - l - l - l - E          |  |
+        #                         /\             /                                    |  |
+        #                        /  B4 - l - l - l ... E                              |  |
+        #                       |_[**] _ _ /   |  \ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |  |
+        #                                      | _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |
+        ast = SyntaxTree()
+
+        B1 = SyntaxBranch(...
+        B2 = SyntaxBranch(...
+        B3 = SyntaxBranch(...
+        B4 = SyntaxBranch(...
+        B5 = SyntaxBranch(...
+
+        ast.root.add_branch(B1)
+
+        B1.add_branch(B2)
+        B2.add_branch(B3)
+
+        ast.root.add_branch(B4)
+
+        B4.add_branch(B5)
+
+        B4.adopt_branches(ast.root)
+
+        B4.adopt_branches(B1)
+
+        B*.add_leaf(...
+
+        B4.adopt_leafs(B1)
+        ...
+
+Contents
+~~~~~~~~
+
+    **__node_leaf__**: SyntaxLeaf
+
+    **__parent_branch__**: SyntaxBranch
+
+    **branches**: tuple[SyntaxBranch]
+
+    **label**: Any
+
+    **leafs**: tuple[tuple[Pattern | str, Callable[[SyntaxBranch, Pattern | str, Match, int], SyntaxLeaf], Any], ...]
+
+    **multiline**: bool
+
+    **multirow**: bool
+
+    **node_leaf**: Callable[[SyntaxBranch, Pattern | str, Match, int, SyntaxBranch], SyntaxLeaf]
+
+    **node_pattern**: Pattern | str
+
+    **stop_leaf**: Callable[[SyntaxBranch, Pattern | str, Match, int], SyntaxLeaf]
+
+    **stop_pattern**: Pattern | str | None
+
+
+    **activate**\ (*node_leaf*, *parent*) -> SyntaxBranch
+
+        node_leaf: SyntaxLeaf
+
+        parent: SyntaxBranch
+
+        Set the ``__node_leaf__`` and ``__parent_branch__`` attributes, poll the ``stop_pattern``
+        and return the activated version of the ``SyntaxBranch`` object.
+
+        Executed inside the pars methods in the SyntaxTree_ and gets the node-`SyntaxLeaf`_
+        and the parent ``SyntaxBranch``.
+
+
+    **add_branch**\ (*branch*) -> None
+
+        branch: SyntaxBranch
+
+        Add a fork to the branch.
+
+
+    **add_leaf**\ (*pattern*, *leaf=lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart)*, *label=None*) -> None
+
+        pattern: Pattern | str
+
+        leaf: Callable[[SyntaxBranch, Pattern | str, Match, int], SyntaxLeaf]
+
+        label: Any
+
+        Add a leaf of the branch as a ``pattern`` -- SyntaxLeaf_-factory.
+
+        .. code-block:: python
+
+            from re import compile
+            branch.add_leaf("regex",)
+            branch.add_leaf(compile(","), label="comma")
+            branch.add_leaf(compile(".+"), lambda parent, pattern, match, relstart: SyntaxLeaf(parent, match, relstart))
+
+        For later identification, each object can be used as a `label`.
+
+
+    **adopt_branches**\ (*branch*) -> None
+
+        branch: SyntaxBranch
+
+        Add forks to the branch from another branch.
+
+
+    **adopt_leafs**\ (*branch_or_globals*) -> None
+
+        branch_or_globals: SyntaxBranch | SyntaxGlobals
+
+        Add leaves from another branch to the branch.
+
+
+    **adopt_self**\ () -> None
+
+        Add to the branch itself for a recursion.
+
+
+    **branch_mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]
+
+        string: str
+
+        relstart: int
+
+        _out_: list[SyntaxLeaf]
+
+        Apply each definition of nodes to branches to the "string".
+        Append matches as SyntaxLeaf_ objects to the list `_out_`.
+
+        `relstart` specifies the start position of a substring.
+
+        This method is executed inside the parsing methods in the SyntaxTree_.
+
+
+    **leaf_mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]
+
+        string: str
+
+        relstart: int
+
+        _out_: list[SyntaxLeaf]
+
+        Apply each branch leaf definition to the `string`.
+        Append matches as SyntaxLeaf_ objects to the list `_out_`.
+
+        `relstart` specifies the start position of a substring.
+
+        This method is executed inside the parsing methods in the SyntaxTree_.
+
+
+    **poll_stop_pattern**\ (*node_leaf=None*) -> None
+
+        node_leaf: SyntaxLeaf
+
+        Poll the ``stop_pattern``.
+
+        Executed within the ``activate`` method and is only efficient if the
+        `stop_pattern` is defined as an executable object.
+
+        :raises:
+            - AttributeError: ``node_leaf`` is not passed and ``__node_leaf__`` is not yet set in the object.
+
+
+    **remove_branches_by_attributes**\ (*deep=False*, *_or_=False*, \**\ *attributes*) -> None
+
+        deep: bool
+
+        _or_: bool
+
+        Remove branch ramifications with the applicable attributes [, to the `deep` of all branches and ramifications].
+        Remove when all attribute conditions are satisfied `_or_` when only one attribute applies.
+
+
+    **remove_branches_by_label**\ (*label*, *deep=False*) -> None
+
+        label: Any
+
+        deep: bool
+
+        Remove branch ramifications with `label` [, to the `deep` of all branches and ramifications].
+
+
+    **remove_leafs_by_label**\ (*label*, *deep=False*) -> None
+
+        label: Any
+
+        deep: bool
+
+        Remove ``SyntaxLeaf`` definitions with `label` [, in the `deep` of all branches and ramifications].
+
+
+    **remove_leafs_by_pattern**\ (*pattern*, *deep=False*) -> None
+
+        pattern: Pattern | str
+
+        deep: bool
+
+        Remove ``SyntaxLeaf`` definitions with `pattern` [, in the `deep` of all branches and ramifications].
+
+
+    **snap**\ () -> SyntaxBranch
+
+        Create a "deep copy" (snap) from the current attributes of the ``SyntaxBranch``.
+        (Preservation should e.g. exist dependencies to the ``stop_pattern``).
+
+
+    **starts**\ (*string*, *relstart*, *parent*) -> SyntaxLeaf | None
+
+        string: str
+
+        relstart: int
+
+        parent: SyntaxBranch
+
+        Return a SyntaxLeaf_ when the branch starts in the `string`.
+
+        Executed inside the pars methods in the SyntaxTree_ and gets the
+        `relative starting` point of a substring and the `parent`-``SyntaxBranch``.
+
+
+    **stops**\ (*string*, *relstart*) -> SyntaxLeaf | None
+
+        string: str
+
+        relstart: int
+
+        Return a SyntaxLeaf_ when the branch stops in the `string`.
+
+        Executed inside the pars methods in the SyntaxTree_ and gets the
+        `relative starting` point of a substring.
