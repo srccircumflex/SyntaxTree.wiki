@@ -192,8 +192,7 @@ Contents
         This method is executed inside the parsing methods in the SyntaxTree_.
 
 
-Syntax
-------
+    .. _Syntax:
 
     **leaf_mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]
 
