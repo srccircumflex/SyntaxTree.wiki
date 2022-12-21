@@ -195,7 +195,7 @@ Contents
         This method is executed inside the parsing methods in the SyntaxTree_.
 
 
-:raw-html:`<a id=#Syntax>x</a>`
+    :raw-html:`<a id=#Syntax></a>`
 
     **leaf_mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]
 
@@ -266,5 +266,5 @@ Contents
 .. _SyntaxBranch: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxBranch
 .. _SyntaxLeaf: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxLeaf
 .. _SyntaxGlobals: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxGlobals
-.. _Syntax: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxBranch#Syntax
+.. _Syntax: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxBranch#user-content-#syntax
 
