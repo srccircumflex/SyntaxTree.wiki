@@ -193,6 +193,7 @@ Contents
 
 
     .. _Syntax:
+    -----------
 
     **leaf_mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]
 
