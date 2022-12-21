@@ -1,9 +1,6 @@
-.. role:: raw-html(raw)
-   :format: html
-
 *class* syntaxtree.\ **SyntaxBranch**
 
-    Syntax_ branch object used by the SyntaxTree_.
+    Syntax branch object used by the SyntaxTree_.
 
     The beginning of a branch is defined by the `node_pattern` and the leaf is created by the `node_leaf`
     factory, which must return a SyntaxLeaf_ object with the ``node`` attribute set to the beginning
@@ -195,8 +192,6 @@ Contents
         This method is executed inside the parsing methods in the SyntaxTree_.
 
 
-    :raw-html:`<a id=#Syntax></a>`
-
     **leaf_mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]
 
         Apply each branch leaf definition to the `string`.
@@ -266,5 +261,3 @@ Contents
 .. _SyntaxBranch: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxBranch
 .. _SyntaxLeaf: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxLeaf
 .. _SyntaxGlobals: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxGlobals
-.. _Syntax: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxBranch#user-content-#syntax
-
