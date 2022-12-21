@@ -1,6 +1,6 @@
 *class* syntaxtree.\ **SyntaxBranch**
 
-    Syntax_ branch object used by the SyntaxTree_.
+    :ref:`Syntax <Syntaxx>` branch object used by the SyntaxTree_.
 
     The beginning of a branch is defined by the `node_pattern` and the leaf is created by the `node_leaf`
     factory, which must return a SyntaxLeaf_ object with the ``node`` attribute set to the beginning
@@ -192,7 +192,7 @@ Contents
         This method is executed inside the parsing methods in the SyntaxTree_.
 
 
-    .. _Syntax:
+    .. _Syntaxx:
 
     **leaf_mapping**\ (*string*, *relstart*, *_out_*) -> list[SyntaxLeaf]
 
