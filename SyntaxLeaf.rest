@@ -1,7 +1,3 @@
-
-.. role:: html(raw)
-   :format: html
-
 *class* syntaxtree.\ **SyntaxLeaf**
 
     The syntax leaf object is generated as the result of a parse by SyntaxTree_ and is used for further
@@ -60,7 +56,6 @@ Contents
 
     | *@property*
     | **total_start**\ () -> int
-    :html:`<a id=#x><strong>total_start</strong></a>`\ () -> int :html:`<a href="https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxLeaf#user-content-#x">¶</a>`
 
 
 .. _SyntaxTree: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxTree
