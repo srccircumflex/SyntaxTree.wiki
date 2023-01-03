@@ -63,4 +63,8 @@ Contents
 .. _SyntaxLeaf: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxLeaf
 .. _SyntaxGlobals: https://github.com/srccircumflex/SyntaxTree/wiki/SyntaxGlobals
 
+.. role:: html(raw)
+   :format: html
+
+:html:`<a id=#xxx><strong>xxx</strong></a>`\  :html:`<a href="./SyntaxLeaf#user-content-#xxx">¶</a>`
 
